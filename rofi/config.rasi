@@ -1,0 +1,74 @@
+configuration {
+    modi: "drun";
+    show-icons: true;
+    display-drun: ""; /* This is a Nerd Font magnifying glass */
+    drun-display-format: "{name}";
+    font: "FiraCode Nerd Font 11";
+}
+
+* {
+    /* The Cozy Palette */
+    bg: #2E261Fb3;         /* Dark brown with 70% transparency */
+    bg-alt: #8F9C6C40;     /* Muted green with transparency for the search bar */
+    fg: #EADCC2;           /* Cream text */
+    accent: #D8B056;       /* Gold accent */
+
+    background-color: transparent;
+    text-color: @fg;
+}
+
+window {
+    width: 35%;            /* How wide the menu is */
+    background-color: @bg;
+    border: 2px;
+    border-color: @accent;
+    border-radius: 8px;    /* Soft rounded corners */
+    padding: 10px;
+}
+
+mainbox {
+    children: [inputbar, listview];
+    spacing: 15px;
+}
+
+inputbar {
+    background-color: @bg-alt;
+    border-radius: 6px;
+    padding: 10px;
+    children: [prompt, entry];
+}
+
+prompt {
+    text-color: @accent;
+    padding: 0px 10px 0px 0px;
+}
+entry {
+    placeholder: "Search applications...";
+    placeholder-color: #EADCC280; /* Faded cream */
+}
+
+listview {
+    lines: 7;              /* Number of apps to show at once */
+    spacing: 5px;
+    scrollbar: false;
+}
+
+element {
+    padding: 8px;
+    border-radius: 4px;
+}
+
+element selected {
+    background-color: @accent;
+    text-color: #2E261F;   /* Dark brown text on gold background so it pops */
+}
+
+element-icon {
+    size: 1.5em;
+    padding: 0px 10px 0px 0px;
+}
+
+element-text {
+    vertical-align: 0.5;
+    text-color: inherit;
+}
